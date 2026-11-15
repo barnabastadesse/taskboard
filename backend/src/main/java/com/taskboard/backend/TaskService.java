@@ -20,4 +20,27 @@ public class TaskService {
     public Task createTask(Task task) {
         return taskRepository.save(task);
     }
+    public Task getTaskbyId(Long id){
+        return taskRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Task not found with id: " +
+                        id));
+
+
+    }
+    public Task updateTask(Long id, Task updatedTask){
+        Task existingTask = getTaskbyId(id);
+
+        existingTask.setTitle(updatedTask.getTitle());
+        existingTask.setDescription(updatedTask.getDescription());
+        existingTask.setStatus(updatedTask.getStatus());
+
+        return taskRepository.save(existingTask);
+
+    }
+    public void deleteTask(Long id){
+        if (!taskRepository.existsById(id)){
+            throw new RuntimeException("Task not found by id: " + id);
+        }
+        taskRepository.deleteById(id);
+    }
 }
