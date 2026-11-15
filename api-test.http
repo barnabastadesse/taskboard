@@ -1,0 +1,11 @@
+### Get all tasks
+GET http://localhost:8080/api/tasks
+
+### Create a new task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Spring Boot",
+  "description": "Build a task board backend"
+}
