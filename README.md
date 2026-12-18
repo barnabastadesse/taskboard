@@ -32,3 +32,21 @@ Base URL: `http://localhost:8080/api/tasks`
 Task status values: `TODO`, `IN_PROGRESS`, `DONE`.
 
 Missing resources return a clean JSON 404 via a global `@RestControllerAdvice` rather than a default Spring whitelabel error page.
+
+## Running Locally
+
+### 1. Backend
+
+Open the `backend` folder in IntelliJ IDEA and run `BackendApplication` (right-click the file and select **Run**, or use the green play button).
+
+- Alternatively, from the **Maven** tool window on the right: **Plugins → spring-boot → `spring-boot:run`**.
+- The API starts on `http://localhost:8080`. It uses an in-memory H2 database, so data resets on restart.
+
+### 2. Frontend
+
+Open a second terminal at the project root and run:
+
+```powershell
+cd frontend
+npm install
+npm run dev
